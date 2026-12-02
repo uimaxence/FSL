@@ -64,7 +64,7 @@ export const GET: APIRoute = () => {
       : null,
     business.siret ? `- SIREN : ${business.siren} — SIRET : ${business.siret}` : null,
     `- Fondée en : ${business.foundingDate}`,
-    `- Certification : ${business.certification}, certificat n° ${business.certificat.numero} valable jusqu'au ${business.certificat.valableJusquauAffiche} (${business.certificat.categories[0].toLowerCase()}) — ${business.certificat.url}`,
+    `- Certification : ${business.certification}, certificat n° ${business.certificat.numero} valable jusqu'au ${business.certificat.valableJusquauAffiche} (${business.certificat.categories[0].toLowerCase()})`,
     `- Partenaires : ${business.brands.join(", ")} (MéO — Menuisier d'Excellence, Bubendorff — Point Conseil)`,
     `- Avis clients : ${avisGlobal.noteAffichee}/5 sur ${avisGlobal.total} avis Google (deux fiches établissement)`,
     `- Site : ${SITE}`,

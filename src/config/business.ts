@@ -43,7 +43,6 @@ export const business = {
     editeLe: "2026-12-02",
     valableJusquau: "2027-11-30",
     valableJusquauAffiche: "30/11/2027",
-    url: `${SITE_URL}/certificat-rge-qualibat.pdf`,
     chemin: "/certificat-rge-qualibat.pdf",
     categories: [
       "Fenêtres, volets, portes donnant sur l'extérieur",

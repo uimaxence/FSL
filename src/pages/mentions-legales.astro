@@ -19,8 +19,18 @@ import { business, mainAgence, addressOneLine, toE164 } from "../config/business
             {business.legalName} ({business.legalForm}), exploitant l'enseigne « {business.name} »<br />
             {addressOneLine(mainAgence)}<br />
             SIREN : {business.siren} — SIRET : {business.siret}<br />
-            {/* TODO client : capital social pour compléter les mentions légales. */}
+            Capital social : 105 000 € — RCS Angers {business.siren.replace(/(\d{3})(?=\d)/g, "$1 ")}<br />
             Téléphone : <a href={`tel:${toE164(mainAgence.telephone)}`} class="text-[var(--color-accent)] hover:underline">{mainAgence.telephone}</a>
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-semibold text-[var(--color-fg)]">Qualification professionnelle</h2>
+          <p class="mt-3">
+            Certificat Qualibat RGE n° {business.certificat.numero}, qualification {business.certificat.qualification},
+            valable jusqu'au {business.certificat.valableJusquauAffiche}.<br />
+            Travaux couverts : {business.certificat.categories.map((c) => c.toLowerCase()).join(" ; ")}.<br />
+            <a href={business.certificat.chemin} target="_blank" rel="noopener" class="text-[var(--color-accent)] hover:underline">Consulter le certificat (PDF)</a>
           </p>
         </div>
 

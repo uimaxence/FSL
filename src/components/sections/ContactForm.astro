@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import Container from "../ui/Container.astro";
 import qualibatLogo from "../../assets/qualibat-logo.png";
-import { AGENCES, business } from "../../config/business";
+import { AGENCES } from "../../config/business";
 
 interface Props {
   withHeading?: boolean;
@@ -86,14 +86,6 @@ const bullets = [
           />
           <p class="text-[12px] text-[var(--color-muted)] leading-relaxed">
             Nous sommes labellisés <strong class="text-[var(--color-fg)]">RGE Qualibat</strong> pour vous garantir des poses de qualité et l'éligibilité aux aides à la rénovation énergétique.
-            <a
-              href={business.certificat.chemin}
-              target="_blank"
-              rel="noopener"
-              class="block mt-1 font-medium text-[var(--color-accent)] hover:underline"
-            >
-              Voir notre certificat (PDF), valable jusqu'au {business.certificat.valableJusquauAffiche}
-            </a>
           </p>
         </div>
       </aside>
