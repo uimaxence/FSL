@@ -35,6 +35,10 @@ const rgeCredential = {
   "@type": "EducationalOccupationalCredential",
   credentialCategory: "certification",
   name: "RGE Qualibat",
+  identifier: business.certificat.numero,
+  url: business.certificat.url,
+  expires: business.certificat.valableJusquau,
+  recognizedBy: { "@type": "Organization", name: "Qualibat", url: "https://www.qualibat.com/" },
 };
 
 /** Nœud Organization (entité racine). */

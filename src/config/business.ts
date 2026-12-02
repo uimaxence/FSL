@@ -33,6 +33,24 @@ export const business = {
   siren: "444792618",
   siret: "44479261800035" as string | null,
   certification: "RGE Qualibat",
+  /**
+   * Certificat Qualibat RGE (PDF dans public/, nom de fichier stable).
+   * Au renouvellement : remplacer le PDF et mettre à jour les dates ci-dessous.
+   */
+  certificat: {
+    numero: "E-E117754",
+    qualification: "8621 Efficacité énergétique",
+    editeLe: "2026-12-02",
+    valableJusquau: "2027-11-30",
+    valableJusquauAffiche: "30/11/2027",
+    url: `${SITE_URL}/certificat-rge-qualibat.pdf`,
+    chemin: "/certificat-rge-qualibat.pdf",
+    categories: [
+      "Fenêtres, volets, portes donnant sur l'extérieur",
+      "Isolation par l'intérieur des murs ou rampants de toitures ou plafonds",
+      "Isolation des combles perdus",
+    ],
+  },
   brands: ["MéO", "Bubendorff", "Arcades & Baies"],
 } as const;
 
