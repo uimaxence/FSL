@@ -19,7 +19,7 @@ export async function getStaticPaths() {
 
 const { item } = Astro.props;
 const { Content } = await render(item);
-const { title, location, year, gallery, description } = item.data;
+const { title, location, year, gallery, description, codePostal, avantApres } = item.data;
 
 const media = getRealisationMedia(item);
 const avecVideo = media.videos.length > 0;
@@ -60,7 +60,21 @@ const schema = {
   name: title,
   ...(description ? { description } : {}),
   ...(year ? { dateCreated: String(year) } : {}),
-  locationCreated: { "@type": "Place", name: location },
+  locationCreated: {
+    "@type": "Place",
+    name: location,
+    ...(codePostal
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: location,
+            postalCode: codePostal,
+            addressRegion: "Maine-et-Loire",
+            addressCountry: "FR",
+          },
+        }
+      : {}),
+  },
   image: new URL(avecVideo ? affiches[0].src : media.cover.src, SITE_URL).toString(),
   creator: { "@id": ORG_ID },
   isPartOf: { "@id": `${SITE_URL}/#website` },
@@ -217,6 +231,41 @@ const schema = {
               {description}
             </p>
           )}
+          {media.avantApres && (
+            <div class="max-w-3xl mx-auto mb-12">
+              <h2 class="text-center mb-6">Avant / après</h2>
+              <ul role="list" class="grid grid-cols-2 gap-3 sm:gap-4">
+                {[
+                  { img: media.avantApres.avant, etiquette: "Avant", legende: avantApres?.avant },
+                  { img: media.avantApres.apres, etiquette: "Après", legende: avantApres?.apres },
+                ].map(({ img, etiquette, legende }) => (
+                  <li>
+                    <figure>
+                      <div class="relative overflow-hidden rounded-xl ring-1 ring-[var(--color-border)]">
+                        <Image
+                          src={img}
+                          alt={`${etiquette} : ${legende ?? title} à ${location}`}
+                          widths={[400, 700, 1000]}
+                          sizes="(max-width: 768px) 50vw, 380px"
+                          loading="lazy"
+                          decoding="async"
+                          format="webp"
+                          quality={80}
+                          class="w-full aspect-[3/4] object-cover"
+                        />
+                        <span class="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-fg)] shadow-sm">
+                          {etiquette}
+                        </span>
+                      </div>
+                      {legende && (
+                        <figcaption class="mt-2 text-[13px] leading-snug text-[var(--color-muted)]">{legende}</figcaption>
+                      )}
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div class="prose-fsl max-w-3xl mx-auto">
             <Content />
           </div>
@@ -244,7 +293,7 @@ const schema = {
                   decoding="async"
                   format="webp"
                   quality={78}
-                  class="w-full h-full aspect-[4/3] object-cover"
+                  class:list={["w-full h-full object-cover", media.portrait ? "aspect-[3/4]" : "aspect-[4/3]"]}
                 />
               </li>
             ))}

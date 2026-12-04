@@ -25,6 +25,10 @@ const realisations = defineCollection({
     cover: z.string().optional(),
     gallery: z.array(z.string()).optional(),
     description: z.string().optional(),
+    /** Code postal du chantier (schéma : adresse du lieu). */
+    codePostal: z.string().optional(),
+    /** Légendes de la paire avant / après (textes alternatifs et libellés visibles). */
+    avantApres: z.object({ avant: z.string(), apres: z.string() }).optional(),
     /**
      * Vidéos du chantier : slugs de `temoignagesVideo` (src/data/temoignages-video.ts).
      * La première sert de visuel de couverture quand la réalisation n'a pas de photos.
