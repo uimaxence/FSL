@@ -117,6 +117,22 @@ export const openingHoursHuman = [
   "Sam : 9h – 12h",
 ] as const;
 
+/** Horaires en toutes lettres (pages d'arrivée) : mêmes plages que `openingHoursSpec`. */
+export const openingHoursPhrases = [
+  "Du lundi au vendredi : 9h–12h et 14h–18h30",
+  "Samedi : 9h–12h",
+] as const;
+
+/**
+ * Lien « Itinéraire » Google Maps vers une agence (adresse + identifiant de la
+ * fiche, pour arriver sur le bon établissement). Simple lien, pas de carte intégrée.
+ */
+export function itineraireUrl(cle: AgenceRattachement): string {
+  const a = AGENCES[cle];
+  const destination = encodeURIComponent(`${a.adresse}, ${a.codePostal} ${a.ville}`);
+  return `https://www.google.com/maps/dir/?api=1&destination=${destination}&destination_place_id=${googleBusiness[cle].placeId}`;
+}
+
 /** Agence de contact principale (siège / showroom historique). */
 export const mainAgence = AGENCES.seiches;
 

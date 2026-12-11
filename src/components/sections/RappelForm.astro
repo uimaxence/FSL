@@ -1,0 +1,214 @@
+---
+// Formulaire court « être rappelé », posé en bas d'une page d'arrivée (flyer,
+// QR code) : nom, téléphone, type de projet, message facultatif.
+// Même envoi que le formulaire de /contact/ (Web3Forms, même clé, même
+// honeypot `botcheck`, même mention RGPD) ; le champ caché `origine` et l'objet
+// du message disent de quelle page vient la demande.
+import Container from "../ui/Container.astro";
+import { toE164 } from "../../config/business";
+
+interface Props {
+  /** Ancre de la section (cible des boutons « devis » de la page). */
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  text?: string;
+  /** Libellé de provenance, envoyé avec la demande et repris dans l'objet. */
+  origine: string;
+  /** Zone d'audience PostHog (appels depuis ce bloc, envoi du formulaire). */
+  zone: string;
+  /** Téléphone de l'agence, au format affiché (« 07 66 52 24 00 »). */
+  telephone: string;
+}
+
+const { id = "rappel", eyebrow, title, text, origine, zone, telephone } = Astro.props;
+
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "";
+const telHref = `tel:${toE164(telephone)}`;
+
+// 16 px sur mobile : en dessous, iOS zoome sur le champ au focus.
+const inputBase =
+  "w-full min-h-12 rounded-md border border-[var(--color-border)] bg-white px-4 py-3 text-base sm:text-sm placeholder:text-[var(--color-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/30 focus:border-[var(--color-accent)] transition-colors";
+const labelBase = "block text-[13px] font-semibold text-[var(--color-fg)] mb-1.5";
+
+const projets = [
+  "Fenêtres",
+  "Porte d'entrée",
+  "Volets ou stores",
+  "Baie vitrée",
+  "Porte de garage",
+  "Portail ou clôture",
+  "Pergola ou carport",
+  "Verrière",
+  "Dressing",
+  "Moustiquaire",
+  "Dépannage",
+  "Autre projet",
+];
+---
+
+<section id={id} class="section-tight scroll-mt-24" data-zone={zone}>
+  <Container width="default">
+    <div class="rounded-2xl bg-[var(--color-tint)] p-5 sm:p-12">
+      <div class="text-center">
+        {eyebrow && (
+          <p class="mb-3 text-xs font-semibold tracking-[0.18em] uppercase text-[var(--color-accent)]">
+            {eyebrow}
+          </p>
+        )}
+        <h2 class="max-w-2xl mx-auto text-balance text-[var(--color-fg)]">{title}</h2>
+        {text && (
+          <p class="mt-4 max-w-2xl mx-auto text-[15px] leading-relaxed text-[var(--color-muted)]">
+            {text}
+          </p>
+        )}
+      </div>
+
+      <form
+        method="post"
+        action="https://api.web3forms.com/submit"
+        data-rappel-form
+        data-zone-envoi={zone}
+        data-telephone={telephone}
+        class="mt-8 max-w-xl mx-auto bg-white rounded-2xl shadow-sm p-5 sm:p-8 space-y-5"
+      >
+        <!-- Champs Web3Forms (identiques au formulaire de /contact/) -->
+        <input type="hidden" name="access_key" value={web3formsKey} />
+        <input type="hidden" name="subject" value={`Demande de rappel — ${origine} — fenetres-sur-loir.fr`} />
+        <input type="hidden" name="from_name" value="Site Fenêtres sur Loir" />
+        <input type="hidden" name="origine" value={origine} />
+        <!-- Honeypot anti-spam : laissé vide, masqué aux humains -->
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <h3 class="text-[var(--color-fg)] font-display">Être rappelé</h3>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <label class="block">
+            <span class={labelBase}>Nom <span class="text-[var(--color-accent)]">*</span></span>
+            <input type="text" name="nom" required class={inputBase} placeholder="Nom" autocomplete="name" />
+          </label>
+          <label class="block">
+            <span class={labelBase}>Téléphone <span class="text-[var(--color-accent)]">*</span></span>
+            <input type="tel" name="telephone" required class={inputBase} placeholder="Téléphone" autocomplete="tel" inputmode="tel" />
+          </label>
+        </div>
+
+        <label class="block">
+          <span class={labelBase}>Type de projet <span class="text-[var(--color-accent)]">*</span></span>
+          <select name="projet" required class={inputBase}>
+            <option value="" selected disabled>Choisir…</option>
+            {projets.map((p) => <option value={p}>{p}</option>)}
+          </select>
+        </label>
+
+        <label class="block">
+          <span class={labelBase}>Votre message <span class="font-normal text-[var(--color-muted)]">(facultatif)</span></span>
+          <textarea name="message" rows="3" class={inputBase} placeholder="Message"></textarea>
+        </label>
+
+        <!-- Message de statut (succès / erreur) -->
+        <p
+          data-rappel-status
+          role="status"
+          aria-live="polite"
+          class="hidden text-[14px] font-medium rounded-md px-4 py-3"
+        ></p>
+
+        <div class="flex flex-col gap-4">
+          <button
+            type="submit"
+            data-default-label="Être rappelé"
+            class="inline-flex w-full min-h-12 items-center justify-center rounded-md px-7 py-3 text-[15px] font-medium text-white shadow-sm transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+            style="background: var(--color-accent);"
+            onmouseover="this.style.background='var(--color-accent-hover)'"
+            onmouseout="this.style.background='var(--color-accent)'"
+          >
+            Être rappelé
+          </button>
+          <p class="text-[11px] text-[var(--color-muted)]">
+            Vos données sont uniquement utilisées pour traiter votre demande (RGPD).
+          </p>
+        </div>
+      </form>
+
+      <p class="mt-6 text-center text-[15px] text-[var(--color-fg)]">
+        Vous préférez appeler ?
+        <a
+          href={telHref}
+          class="inline-flex min-h-11 items-center px-1 font-semibold text-[var(--color-accent)] underline underline-offset-4"
+        >
+          {telephone}
+        </a>
+      </p>
+    </div>
+  </Container>
+</section>
+
+<script>
+  // Même logique d'envoi que ContactForm.astro : POST Web3Forms en JSON,
+  // message de statut, conversion PostHog sans aucune donnée du formulaire.
+  for (const form of document.querySelectorAll<HTMLFormElement>("form[data-rappel-form]")) {
+    const status = form.querySelector<HTMLElement>("[data-rappel-status]");
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (!status || !button) continue;
+
+    const defaultLabel = button.dataset.defaultLabel ?? "Envoyer";
+    const telephone = form.dataset.telephone ?? "02 41 77 04 08";
+
+    const showStatus = (message: string, ok: boolean) => {
+      status.textContent = message;
+      status.classList.remove("hidden");
+      status.style.background = ok ? "rgba(34,197,94,0.12)" : "rgba(239,68,68,0.12)";
+      status.style.color = ok ? "#15803d" : "#b91c1c";
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      // Garde-fou : clé manquante
+      const accessKey = (form.elements.namedItem("access_key") as HTMLInputElement)?.value;
+      if (!accessKey) {
+        showStatus(
+          `Le formulaire n'est pas encore configuré. Écrivez-nous à contacts@fenetres-sur-loir.fr ou appelez le ${telephone}.`,
+          false,
+        );
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Envoi…";
+      status.classList.add("hidden");
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(form),
+        });
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          form.reset();
+          (window as any).posthog?.capture("formulaire_envoye", {
+            formulaire: "rappel",
+            zone: form.dataset.zoneEnvoi,
+          });
+          showStatus(
+            "Merci ! Votre demande a bien été envoyée. Notre équipe vous rappelle sous 48 h ouvrées.",
+            true,
+          );
+        } else {
+          showStatus(`Une erreur est survenue. Réessayez ou appelez-nous au ${telephone}.`, false);
+        }
+      } catch {
+        showStatus(
+          `Impossible d'envoyer la demande. Vérifiez votre connexion ou appelez-nous au ${telephone}.`,
+          false,
+        );
+      } finally {
+        button.disabled = false;
+        button.textContent = defaultLabel;
+      }
+    });
+  }
+</script>

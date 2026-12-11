@@ -73,6 +73,11 @@ export interface Commune {
   sections?: CommuneSection[];
   /** Textes des cartes « Nos menuiseries » propres à la commune, par libellé. */
   servicesDesc?: Record<string, string>;
+  /**
+   * Cartes ajoutées à la suite dans « Nos menuiseries » (prestations annoncées
+   * localement, ex. sur un flyer). Sans `href` : carte sans lien, faute de page dédiée.
+   */
+  servicesEnPlus?: { label: string; href?: string; desc: string }[];
   /** true : la FAQ de la commune est complète, on n'ajoute pas les 3 questions génériques. */
   faqComplete?: boolean;
 }
@@ -515,6 +520,39 @@ const communesToutes: Commune[] = [
       "Le bâti douessin est un bâti de tuffeau : maisons de bourg aux encadrements de pierre claire, longères, habitat troglodytique de plaine, et pavillons plus récents autour du centre. Les ouvertures y sont rarement standard. Nous relevons chaque baie une à une et faisons fabriquer sur mesure, y compris les formes cintrées.",
       "Nous posons le PVC, l'aluminium, le bois et le bois-aluminium. Pour une maison de caractère, nous conseillons souvent les menuiseries bois-alu MéO, fabriquées en Vendée : du bois à l'intérieur, de l'aluminium à l'extérieur. Fenêtres sur Loir est Menuisier d'Excellence MéO et a reçu en 2025 deux Trophées d'or du fabricant, dont celui de la meilleure vente de portes d'entrée.",
       "La pose est assurée par nos équipes salariées, sans sous-traitance, sous certification RGE Qualibat. Le même interlocuteur vous suit du premier rendez-vous au service après-vente.",
+    ],
+    // Flyer distribué à Doué (déc. 2026, QR code vers cette page) : prestations
+    // annoncées sur le flyer et absentes des six cartes communes. Lien seulement
+    // quand une page dédiée existe ; textes sans chiffre ni promesse, à étoffer
+    // quand le client aura précisé le périmètre (clôtures, dressings,
+    // moustiquaires, dépannage n'ont pas encore de contenu sur le site).
+    servicesEnPlus: [
+      {
+        label: "Portails",
+        href: "/solutions/confort-exterieur/portails-portillons/",
+        desc: "Portails et portillons en aluminium sur mesure, battants ou coulissants, avec ou sans motorisation.",
+      },
+      {
+        label: "Clôtures",
+        desc: "Clôtures pour fermer et délimiter votre terrain, posées seules ou avec un portail et son portillon.",
+      },
+      {
+        label: "Portes de garage",
+        href: "/solutions/portes-fenetres/porte-garage/",
+        desc: "Portes de garage sectionnelles, enroulables ou latérales, sur mesure, manuelles ou motorisées.",
+      },
+      {
+        label: "Dressings",
+        desc: "Dressings conçus selon la pièce et vos rangements. Présentez-nous votre projet à l'agence ou par téléphone.",
+      },
+      {
+        label: "Moustiquaires",
+        desc: "Moustiquaires pour fenêtres et portes-fenêtres, également proposées en option sur des volets roulants.",
+      },
+      {
+        label: "Dépannage",
+        desc: "Une fenêtre qui ferme mal, un volet roulant bloqué ? Appelez l'agence : nous voyons avec vous ce qu'il est possible de faire.",
+      },
     ],
     quartiers: [
       "Doué-la-Fontaine",

@@ -3,14 +3,21 @@ import Container from "../ui/Container.astro";
 import Button from "../ui/Button.astro";
 import { AGENCES, type AgenceRattachement } from "../../data/communes";
 import { AGENCES_CONTENU } from "../../data/agences-contenu";
+import { openingHoursPhrases, itineraireUrl } from "../../config/business";
 
 interface Props {
   agence: AgenceRattachement;
   communeNom: string;
   distanceKm: number;
+  /**
+   * Page d'arrivée (flyer) : horaires en clair, bouton « Itinéraire » et
+   * boutons d'au moins 44 px. Absent, le rendu reste celui des autres communes.
+   */
+  acces?: boolean;
 }
 
-const { agence, communeNom, distanceKm } = Astro.props;
+const { agence, communeNom, distanceKm, acces = false } = Astro.props;
+const tactile = acces ? "min-h-11 justify-center" : "";
 const a = AGENCES[agence];
 const telHref = `tel:${a.telephone.replace(/\s/g, "")}`;
 
@@ -35,23 +42,45 @@ const proximite =
             <p>{a.adresse}</p>
             <p>{a.codePostal} {a.ville}</p>
             <p class="font-medium">
-              <a href={telHref} class="hover:text-[var(--color-accent)]">{a.telephone}</a>
+              <a href={telHref} class:list={["hover:text-[var(--color-accent)]", acces && "inline-flex min-h-11 items-center"]}>{a.telephone}</a>
             </p>
           </address>
+          {acces && (
+            <div class="mt-4 text-sm text-[var(--color-fg)]">
+              <p class="font-semibold">Horaires d'ouverture</p>
+              <ul class="mt-1 space-y-1">
+                {openingHoursPhrases.map((h) => <li>{h}</li>)}
+              </ul>
+            </div>
+          )}
           <!-- Maillage : les pages agences (LocalBusiness, fiche Google) n'avaient
                qu'un ou deux liens contextuels entrants sur tout le site. -->
           <p class="mt-4 text-sm">
             <a
               href={`/agences/${AGENCES_CONTENU[agence].slug}/`}
-              class="font-medium text-[var(--color-accent)] hover:underline underline-offset-4"
+              class:list={["font-medium text-[var(--color-accent)] hover:underline underline-offset-4", acces && "inline-flex min-h-11 items-center"]}
             >
               Découvrir l'agence de {a.nom} : horaires, plan, showroom →
             </a>
           </p>
         </div>
         <div class="flex flex-col gap-3 sm:items-end">
-          <Button href="/contact/" variant="primary">Demander un devis gratuit</Button>
-          <Button href={telHref} variant="outline" arrow={false}>Nous appeler</Button>
+          <Button href="/contact/" variant="primary" class={tactile}>Demander un devis gratuit</Button>
+          <Button href={telHref} variant="outline" arrow={false} class={tactile}>Nous appeler</Button>
+          {acces && (
+            <a
+              href={itineraireUrl(agence)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[var(--color-fg)] px-6 py-3 text-sm font-medium leading-none text-[var(--color-fg)] hover:bg-[var(--color-fg)] hover:text-white transition-all duration-200"
+              aria-label={`Itinéraire vers l'agence : ${a.adresse}, ${a.codePostal} ${a.ville} (Google Maps, nouvel onglet)`}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" />
+              </svg>
+              Itinéraire
+            </a>
+          )}
         </div>
       </div>
     </div>

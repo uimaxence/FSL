@@ -7,6 +7,8 @@ import CTASection from "../components/sections/CTASection.astro";
 import AgenceProche from "../components/sections/AgenceProche.astro";
 import CommuneRealisations from "../components/sections/CommuneRealisations.astro";
 import CommuneFaq from "../components/sections/CommuneFaq.astro";
+import RappelForm from "../components/sections/RappelForm.astro";
+import GalerieRealisationsDoue from "../components/sections/GalerieRealisationsDoue.astro";
 import { communes, AGENCES } from "../data/communes";
 import { getCommuneMedia } from "../lib/commune-media";
 import ReponseDirecte from "../components/ui/ReponseDirecte.astro";
@@ -106,6 +108,11 @@ const services = [
     desc: "Carports, marquises et pergolas bioclimatiques en aluminium pour aménager et protéger vos extérieurs.",
   },
 ].map((s) => ({ ...s, desc: commune.servicesDesc?.[s.label] ?? s.desc }));
+// Prestations propres à la commune (Doué : celles du flyer), à la suite des six cartes.
+const servicesAffiches: { label: string; href?: string; desc: string }[] = [
+  ...services,
+  ...(commune.servicesEnPlus ?? []),
+];
 
 const aides = [
   { titre: "Certification RGE Qualibat", texte: "Indispensable pour ouvrir droit aux aides : notre pose est réalisée par nos équipes, sans sous-traitance." },
@@ -167,8 +174,8 @@ const schema = communeGraph(commune, faqAll);
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a
-            href="/contact/"
-            class="inline-flex items-center rounded-full px-7 py-3 text-[14px] font-medium text-white shadow-sm transition-colors"
+            href={estDoue ? "#rappel" : "/contact/"}
+            class:list={["inline-flex items-center rounded-full px-7 py-3 text-[14px] font-medium text-white shadow-sm transition-colors", estDoue && "min-h-11"]}
             style="background: var(--color-accent);"
             onmouseover="this.style.background='var(--color-accent-hover)'"
             onmouseout="this.style.background='var(--color-accent)'"
@@ -178,7 +185,7 @@ const schema = communeGraph(commune, faqAll);
           {estDoue ? (
             <a
               href={telAgence}
-              class="inline-flex items-center rounded-full px-6 py-3 text-[14px] font-medium text-white border border-white/50 hover:bg-white hover:text-[var(--color-fg)] transition-colors"
+              class="inline-flex min-h-11 items-center rounded-full px-6 py-3 text-[14px] font-medium text-white border border-white/50 hover:bg-white hover:text-[var(--color-fg)] transition-colors"
             >
               Appeler l'agence : {agence.telephone}
             </a>
@@ -197,7 +204,7 @@ const schema = communeGraph(commune, faqAll);
             target="_blank"
             rel="noopener noreferrer"
             data-zone="note_google_ville"
-            class="mt-6 inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] text-white/90 hover:text-white transition-colors"
+            class:list={["mt-6 inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] text-white/90 hover:text-white transition-colors", estDoue && "min-h-11"]}
             aria-label={`${noteAffichee} sur 5, ${avis.total} avis Google pour l'agence de ${agence.ville} — voir la fiche`}
           >
             <span class="flex text-amber-400" aria-hidden="true">
@@ -341,8 +348,9 @@ const schema = communeGraph(commune, faqAll);
         toutes nos solutions de menuiserie posées à {commune.nom} par un artisan RGE.
       </p>
       <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {services.map((s) => (
+        {servicesAffiches.map((s) => (
           <li>
+            {s.href ? (
             <a
               href={s.href}
               class="group flex flex-col h-full rounded-2xl bg-white ring-1 ring-[var(--color-border)] p-5 hover:ring-[var(--color-accent)] transition-colors"
@@ -355,6 +363,12 @@ const schema = communeGraph(commune, faqAll);
               </span>
               <span class="mt-2 text-sm text-[var(--color-muted)] leading-relaxed">{s.desc}</span>
             </a>
+            ) : (
+            <div class="flex flex-col h-full rounded-2xl bg-white ring-1 ring-[var(--color-border)] p-5">
+              <span class="font-semibold text-[var(--color-fg)]">{s.label} à {commune.nom}</span>
+              <span class="mt-2 text-sm text-[var(--color-muted)] leading-relaxed">{s.desc}</span>
+            </div>
+            )}
           </li>
         ))}
       </ul>
@@ -433,7 +447,7 @@ const schema = communeGraph(commune, faqAll);
     </Container>
   </section>
 
-  <AgenceProche agence={commune.agence} communeNom={commune.nom} distanceKm={commune.distanceKm} />
+  <AgenceProche agence={commune.agence} communeNom={commune.nom} distanceKm={commune.distanceKm} acces={estDoue} />
 
   {commune.realisationSlugs && commune.realisationSlugs.length > 0 && (
     <CommuneRealisations slugs={commune.realisationSlugs} communeNom={commune.nom} />
@@ -474,8 +488,20 @@ const schema = communeGraph(commune, faqAll);
     </section>
   )}
 
+  {estDoue && <GalerieRealisationsDoue />}
+
   <CommuneFaq faq={faqAll} communeNom={commune.nom} />
 
+  {estDoue ? (
+    <RappelForm
+      eyebrow={`Votre projet à ${commune.nom}`}
+      title={`Votre devis de menuiserie à ${commune.nom}`}
+      text="Laissez votre nom et votre numéro : l'agence vous rappelle pour parler de votre projet. Devis gratuit sous 48 h, rendez-vous à l'agence ou chez vous."
+      origine={`Page ${commune.nom} (/menuisier-${commune.slug}/)`}
+      zone="rappel_doue"
+      telephone={agence.telephone}
+    />
+  ) : (
   <CTASection
     eyebrow={`Votre projet à ${commune.nom}`}
     title={`Votre devis de menuiserie à ${commune.nom}`}
@@ -483,4 +509,5 @@ const schema = communeGraph(commune, faqAll);
     secondaryLabel="Toutes nos zones"
     secondaryHref="/zones-intervention/"
   />
+  )}
 </BaseLayout>

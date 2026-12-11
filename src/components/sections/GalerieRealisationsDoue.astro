@@ -1,0 +1,129 @@
+---
+// Galerie « Nos réalisations » de la page Doué-en-Anjou (arrivée du flyer).
+// Uniquement des photos déjà publiées sur le site : le chantier de
+// Bellevigne-en-Layon (photos du client), deux chantiers filmés par leurs
+// propriétaires (affiches des vidéos) et les deux portails de la page portails.
+// Aucune image générée ni de catalogue fabricant. Les légendes ne situent pas
+// un chantier à Doué quand la commune n'est pas connue.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Container from "../ui/Container.astro";
+import BadgeVideo from "../ui/BadgeVideo.astro";
+import gardeCorps from "../../assets/realisations/garde-corps-bellevigne-couverture.jpg";
+import porteTuffeau from "../../assets/temoignages/porte-fenetres-tuffeau.jpg";
+import voletsLongere from "../../assets/temoignages/volets-persiennes-avant-apres.jpg";
+import portail1 from "../../assets/portail_1.jpg";
+import portail2 from "../../assets/portail_2.jpg";
+
+interface Photo {
+  src: ImageMetadata;
+  alt: string;
+  legende: string;
+  lieu?: string;
+  href: string;
+  video?: boolean;
+  /** Place dans la grille (2 colonnes sur mobile, 6 à partir de `sm`). */
+  cellule: string;
+  /** Proportions de la vignette. */
+  format: string;
+  position?: string;
+}
+
+const photos: Photo[] = [
+  {
+    src: gardeCorps,
+    alt: "Garde-corps en verre et aluminium sur une mezzanine, sous une charpente ancienne, à Bellevigne-en-Layon",
+    legende: "Garde-corps en verre et aluminium sur une mezzanine",
+    lieu: "Bellevigne-en-Layon",
+    href: "/realisations/garde-corps-verre-mezzanine-bellevigne-en-layon/",
+    cellule: "col-span-2 sm:col-span-2",
+    format: "aspect-[3/2] sm:aspect-square",
+  },
+  {
+    src: porteTuffeau,
+    alt: "Maison en tuffeau aux volets rouges avec sa nouvelle porte d'entrée gris anthracite",
+    legende: "Porte d'entrée et fenêtres sur une maison en tuffeau",
+    href: "/realisations/maison-tuffeau-porte-entree-fenetres/",
+    video: true,
+    cellule: "sm:col-span-2",
+    format: "aspect-[4/5] sm:aspect-square",
+    position: "object-[50%_55%]",
+  },
+  {
+    src: voletsLongere,
+    alt: "Longère en pierre et brique avec ses fenêtres bois et ses volets à persiennes bleus",
+    legende: "Fenêtres bois et volets à persiennes sur une longère",
+    href: "/realisations/longere-fenetres-bois-volets-persiennes/",
+    video: true,
+    cellule: "sm:col-span-2",
+    format: "aspect-[4/5] sm:aspect-square",
+  },
+  {
+    src: portail1,
+    alt: "Portail aluminium gris anthracite à décor ajouré, entre deux piliers en pierre",
+    legende: "Portail aluminium à décor ajouré",
+    href: "/solutions/confort-exterieur/portails-portillons/",
+    cellule: "sm:col-span-3",
+    format: "aspect-square sm:aspect-[3/2]",
+  },
+  {
+    src: portail2,
+    alt: "Portail aluminium coulissant à barreaudage devant une cour pavée",
+    legende: "Portail aluminium coulissant à barreaudage",
+    href: "/solutions/confort-exterieur/portails-portillons/",
+    cellule: "sm:col-span-3",
+    format: "aspect-square sm:aspect-[3/2]",
+  },
+];
+---
+
+<section class="section-tight bg-[var(--color-subtle)]" data-zone="galerie_realisations">
+  <Container width="default">
+    <p class="mb-3 text-xs font-semibold tracking-[0.18em] uppercase text-[var(--color-accent)] text-center">
+      En images
+    </p>
+    <h2 class="text-center mb-8 sm:mb-10 text-balance">Nos réalisations</h2>
+    <ul class="grid grid-cols-2 sm:grid-cols-6 gap-3 sm:gap-4">
+      {photos.map((p) => (
+        <li class={p.cellule}>
+          <a
+            href={p.href}
+            class="group flex h-full flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-[var(--color-border)] hover:ring-[var(--color-accent)] transition-colors"
+          >
+            <div class:list={["relative overflow-hidden", p.format]}>
+              <Image
+                src={p.src}
+                alt={p.alt}
+                widths={[320, 480, 720, 960]}
+                sizes="(max-width: 640px) 100vw, 50vw"
+                loading="lazy"
+                decoding="async"
+                format="webp"
+                quality={78}
+                class:list={[
+                  "absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105",
+                  p.position,
+                ]}
+              />
+              {p.video && <BadgeVideo />}
+            </div>
+            <p class="px-3.5 py-3 text-[13px] sm:text-sm leading-snug text-[var(--color-fg)]">
+              {p.lieu && (
+                <span class="block text-xs font-medium text-[var(--color-accent)]">{p.lieu}</span>
+              )}
+              {p.legende}
+            </p>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-8 text-center">
+      <a
+        href="/realisations/"
+        class="inline-flex min-h-11 items-center font-medium text-[var(--color-accent)] hover:underline underline-offset-4"
+      >
+        Voir toutes nos réalisations →
+      </a>
+    </p>
+  </Container>
+</section>
