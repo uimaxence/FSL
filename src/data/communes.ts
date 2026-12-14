@@ -521,6 +521,27 @@ const communesToutes: Commune[] = [
       "Nous posons le PVC, l'aluminium, le bois et le bois-aluminium. Pour une maison de caractère, nous conseillons souvent les menuiseries bois-alu MéO, fabriquées en Vendée : du bois à l'intérieur, de l'aluminium à l'extérieur. Fenêtres sur Loir est Menuisier d'Excellence MéO et a reçu en 2025 deux Trophées d'or du fabricant, dont celui de la meilleure vente de portes d'entrée.",
       "La pose est assurée par nos équipes salariées, sans sous-traitance, sous certification RGE Qualibat. Le même interlocuteur vous suit du premier rendez-vous au service après-vente.",
     ],
+    // SEO (14/12/2026) : 1ᵉʳ résultat naturel sur « menuisier doué la fontaine »
+    // (ordinateur), 3ᵉ sur « menuiserie doué la fontaine » (mobile). L'aperçu IA
+    // de Google décrit les autres menuisiers douessins par leur offre complète
+    // (portails, portes de garage, dressings) et nous par les seules fenêtres :
+    // cette section dit toute l'offre de l'agence dans le texte, pas seulement
+    // dans les cartes.
+    sections: [
+      {
+        titre: "Menuiserie extérieure et intérieure à Doué-la-Fontaine",
+        paragraphes: [
+          "L'agence de Doué ne s'arrête pas aux fenêtres. Pour la maison, nous posons fenêtres, portes d'entrée, baies vitrées, volets roulants ou battants et portes de garage. Pour l'extérieur : portails et portillons en aluminium, clôtures, carports et pergolas. À l'intérieur : verrières et dressings. Les moustiquaires complètent une fenêtre ou une porte-fenêtre.",
+          "Vous avez un seul interlocuteur pour l'ensemble, de la prise de mesures à la pose. Pour un dépannage, une fenêtre qui ferme mal ou un volet roulant bloqué, appelez l'agence au 07 66 52 24 00 : nous voyons avec vous ce qu'il est possible de faire.",
+        ],
+        liens: [
+          { href: "/solutions/confort-exterieur/portails-portillons/", label: "Portails et portillons" },
+          { href: "/solutions/portes-fenetres/porte-garage/", label: "Portes de garage" },
+          { href: "/solutions/portes-fenetres/portes-entree/", label: "Portes d'entrée" },
+          { href: "/solutions/portes-fenetres/volets/", label: "Volets" },
+        ],
+      },
+    ],
     // Flyer distribué à Doué (déc. 2026, QR code vers cette page) : prestations
     // annoncées sur le flyer et absentes des six cartes communes. Lien seulement
     // quand une page dédiée existe ; textes sans chiffre ni promesse, à étoffer
@@ -570,7 +591,12 @@ const communesToutes: Commune[] = [
       {
         question: "Où se trouve la menuiserie Fenêtres sur Loir à Doué-la-Fontaine ?",
         reponse:
-          "Au 7 rue Saint François, 49700 Doué-en-Anjou (Doué-la-Fontaine). Vous pouvez joindre l'agence au 07 66 52 24 00 pour un rendez-vous ou un devis gratuit ; les horaires et le plan d'accès figurent sur la page de l'agence.",
+          "Au 7 rue Saint François, 49700 Doué-en-Anjou (Doué-la-Fontaine). Vous pouvez joindre l'agence au 07 66 52 24 00 pour un rendez-vous ou un devis gratuit ; les horaires et l'itinéraire figurent sur cette page, dans le bloc de l'agence.",
+      },
+      {
+        question: "Posez-vous des portails et des portes de garage à Doué-la-Fontaine ?",
+        reponse:
+          "Oui. Nous posons des portails et portillons en aluminium, battants ou coulissants, avec ou sans motorisation, ainsi que des portes de garage sectionnelles, enroulables ou latérales. Nous prenons les mesures sur place avant d'établir le devis, qui est gratuit.",
       },
       {
         question: "Doué-la-Fontaine ou Doué-en-Anjou : est-ce la même agence ?",
@@ -612,6 +638,20 @@ const communesToutes: Commune[] = [
       "Le Saumurois, c'est aussi les coteaux et les communes déléguées : Saint-Hilaire-Saint-Florent, Dampierre-sur-Loire, Bagneux, Saint-Lambert-des-Levées. On y trouve des maisons de tuffeau adossées au coteau, des habitations troglodytiques et des demeures de vignerons aux ouvertures rarement standard, que nous relevons une à une pour fabriquer des menuiseries parfaitement ajustées, y compris cintrées.",
       "Les quartiers plus récents, Chemin Vert, Nantilly, les Hauts Quartiers ou les lotissements de Bagneux et de Saint-Lambert, concentrent des pavillons des années 1960 à 1990 aux menuiseries d'origine. C'est là que nous remplaçons le plus de fenêtres PVC et aluminium en rénovation, avec les aides à la rénovation énergétique que permet notre certification RGE Qualibat.",
       "Notre agence de Doué-en-Anjou se trouve à 18 km de Saumur : un menuisier réellement local, capable de se déplacer rapidement pour la prise de mesures comme pour le SAV. Nous posons dans tout le Saumurois des fenêtres PVC, aluminium, bois et bois-alu MéO, des portes d'entrée, des volets roulants Bubendorff, des baies vitrées, des portails et des portes de garage, en rénovation comme en remplacement à l'identique sur le bâti de tuffeau.",
+    ],
+    // SEO (14/12/2026) : « portail saumur » 30 rech./mois ; le texte cite déjà
+    // portails et portes de garage, sans lien vers leurs pages.
+    servicesEnPlus: [
+      {
+        label: "Portails",
+        href: "/solutions/confort-exterieur/portails-portillons/",
+        desc: "Portails et portillons en aluminium sur mesure, battants ou coulissants, avec ou sans motorisation.",
+      },
+      {
+        label: "Portes de garage",
+        href: "/solutions/portes-fenetres/porte-garage/",
+        desc: "Portes de garage sectionnelles, enroulables ou latérales, sur mesure, manuelles ou motorisées.",
+      },
     ],
     quartiers: [
       "Centre-ville et quais",

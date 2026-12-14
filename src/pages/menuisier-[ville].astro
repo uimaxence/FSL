@@ -48,10 +48,16 @@ const media = getCommuneMedia(commune.slug);
 const voisines = communesVoisines(commune.slug, 4);
 
 // Bloc réponse directe (GEO) — factuel, citable tel quel par un LLM.
-const reponseDirecte =
+// Les prestations propres à la commune y sont nommées : c'est ce texte que les
+// aperçus IA reprennent pour décrire l'offre.
+const offreEnPlus = commune.servicesEnPlus?.length
+  ? ` Également proposés : ${commune.servicesEnPlus.map((s) => s.label.toLowerCase()).join(", ")}.`
+  : "";
+const reponseDeBase =
   commune.distanceKm === 0
     ? `Fenêtres sur Loir est une entreprise de menuiserie installée à ${nomCherche}${commune.nomUsuel ? ` (${commune.nom}, ${commune.codePostal})` : ` (${commune.codePostal})`}, au ${agence.adresse}. Elle fournit et pose fenêtres, portes d'entrée, volets et baies vitrées sur mesure, avec ses propres équipes. Entreprise fondée en 2003, certifiée RGE Qualibat, Menuisier d'Excellence MéO. Téléphone de l'agence : ${agence.telephone}. Devis gratuit sous 48 h.`
     : `Fenêtres sur Loir pose fenêtres, portes, volets et baies vitrées à ${commune.nom} (${commune.codePostal}) depuis 2003. Artisan certifié RGE Qualibat, l'entreprise intervient depuis son agence de ${agence.ville}, à environ ${commune.distanceKm} km. Devis gratuit sous 48 h.`;
+const reponseDirecte = reponseDeBase + offreEnPlus;
 
 // FAQ : questions uniques de la commune + 3 questions localisées (interpolées
 // avec le nom de la commune) communes à toutes les pages, pour densifier le
